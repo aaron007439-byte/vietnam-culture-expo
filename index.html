@@ -872,6 +872,16 @@
         <div class="phrase-vi">Vui quá</div>
         <div class="phrase-tip">諧音：威 瓜（超開心的口語說法）</div>
       </button>
+      
+      <button type="button" class="phrase-card" data-vi="Chúng ta là bạn">
+        <div class="phrase-top">
+          <span class="phrase-zh">我們是朋友</span>
+          <span class="speak-badge">🔊 點擊發音</span>
+        </div>
+        <div class="phrase-vi">Chúng ta là bạn</div>
+        <div class="phrase-tip">諧音：中 大 拉 伴（我們都是好朋友）</div>
+      </button>
+      
     </div>
 
     <p class="speech-note">※ 若使用 LINE / FB 內建瀏覽器無法發聲，請改用手機的 Safari 或 Chrome 瀏覽器開啟本頁。</p>
@@ -1098,7 +1108,7 @@
       if (audioToggleBtn) audioToggleBtn.addEventListener("click", toggleAudio);
       if (mobileAudioBtn) mobileAudioBtn.addEventListener("click", toggleAudio);
 
-           // 4. 越南會話點擊發音（極簡版，專治 Android Chrome 靜音）
+      // 4. 越南會話點擊發音（極簡版，專治 Android Chrome 靜音）
       var phraseCards = document.querySelectorAll(".phrase-card");
 
       for (var p = 0; p < phraseCards.length; p++) {
@@ -1116,8 +1126,6 @@
           }
         });
       }
-a
-
 
       // 5. 一鍵複製打卡標籤
       var tagBtns = document.querySelectorAll(".btn-tag");
