@@ -1099,8 +1099,18 @@
       if (audioToggleBtn) audioToggleBtn.addEventListener("click", toggleAudio);
       if (mobileAudioBtn) mobileAudioBtn.addEventListener("click", toggleAudio);
 
-      // 4. 越南會話點擊發音 + 已練習標記
+      // 4. 越南會話點擊發音（優先用本機越南語，沒有就自動改用網路音訊）
+      var fallbackAudio = new Audio();
       var phraseCards = document.querySelectorAll(".phrase-card");
+
+      function playFallbackTTS(text) {
+        var url = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=" + encodeURIComponent(text);
+        fallbackAudio.src = url;
+        fallbackAudio.play().catch(function () {
+          // 若網路阻擋外部音訊，至少不報錯
+        });
+      }
+
       for (var p = 0; p < phraseCards.length; p++) {
         phraseCards[p].addEventListener("click", function () {
           var card = this;
@@ -1109,19 +1119,29 @@
           var badge = card.querySelector(".speak-badge");
           if (badge) badge.textContent = "已練習 ✓";
 
-          if ("speechSynthesis" in window && text) {
-            try {
+          if (!text) return;
+
+          if ("speechSynthesis" in window) {
+            var voices = window.speechSynthesis.getVoices() || [];
+            var hasViVoice = voices.some(function (v) {
+              return v.lang && v.lang.toLowerCase().indexOf("vi") === 0;
+            });
+
+            if (hasViVoice) {
               window.speechSynthesis.cancel();
               var utter = new SpeechSynthesisUtterance(text);
               utter.lang = "vi-VN";
               utter.rate = 0.9;
               window.speechSynthesis.speak(utter);
-            } catch (e) {
-              // 若瀏覽器不支援語音包，仍保留視覺完成狀態
+            } else {
+              playFallbackTTS(text);
             }
+          } else {
+            playFallbackTTS(text);
           }
         });
       }
+
 
       // 5. 一鍵複製打卡標籤
       var tagBtns = document.querySelectorAll(".btn-tag");
