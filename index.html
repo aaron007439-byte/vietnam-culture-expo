@@ -1,1070 +1,1191 @@
-```html
+
 <!DOCTYPE html>
-<html lang="zh-Hant" class="scroll-smooth">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>115/12/24 萬能工商 57 週年校慶｜越南文化體驗館</title>
-    
-    <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'vn-red': '#C62828',
-                        'vn-red-dark': '#9E1F1F',
-                        'vn-gold': '#EAB308',
-                        'vn-gold-light': '#FDE047',
-                        'vn-paper': '#FAF7F2',
-                        'vn-green': '#2E7D32',
-                        'vn-ink': '#2C2420',
-                    },
-                    fontFamily: {
-                        serif: ['"Noto Serif TC"', 'serif'],
-                        sans: ['"Noto Sans TC"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>萬能工商 57 週年校慶｜115/12/24 越南文化體驗館</title>
+  <style>
+    :root {
+      --red: #C62828;
+      --red-dark: #9B1C1C;
+      --gold: #EAB308;
+      --gold-soft: #FEF3C7;
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --green: #2E7D32;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E0D5;
+    }
 
-    <style>
-        /* 自訂文化質感與細節動畫 */
-        body {
-            background-color: #FAF7F2;
-            color: #2C2420;
-            font-family: 'Noto Sans TC', sans-serif;
-            overflow-x: hidden;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        /* 宣紙細微點狀背景紋理 */
-        .bg-paper-texture {
-            background-image: radial-gradient(#d8cec0 0.7px, transparent 0.7px);
-            background-size: 20px 20px;
-        }
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
 
-        /* 燈籠輕微搖曳動畫 */
-        @keyframes sway {
-            0%, 100% { transform: rotate(-4deg); }
-            50% { transform: rotate(4deg); }
-        }
-        .animate-sway {
-            transform-origin: top center;
-            animation: sway 4.5s ease-in-out infinite;
-        }
-        .animate-sway-delayed {
-            transform-origin: top center;
-            animation: sway 5.2s ease-in-out 1.2s infinite;
-        }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 84px;
+    }
 
-        /* 浮動光暈 */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .animate-float {
-            animation: floatSlow 4s ease-in-out infinite;
-        }
+    /* 導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
 
-        /* 導覽列毛玻璃效果 */
-        .nav-glass {
-            background: rgba(250, 247, 242, 0.94);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
-        /* 淡入上移動畫 */
-        .fade-in-up {
-            animation: fadeInUp 0.45s ease-out forwards;
-        }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--red);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
 
-        /* 越南語學習卡片選中效果 */
-        .phrase-card.active {
-            border-color: #C62828;
-            background-color: #FEF2F2;
-            box-shadow: 0 4px 12px rgba(198, 40, 40, 0.12);
-        }
+    .brand-badge {
+      background: var(--red);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
 
-        /* 背景音樂音符跳動動畫 */
-        @keyframes musicBounce {
-            0%, 100% { transform: scaleY(0.4); }
-            50% { transform: scaleY(1.1); }
-        }
-        .music-bar {
-            display: inline-block;
-            width: 3px;
-            height: 12px;
-            background-color: currentColor;
-            border-radius: 999px;
-            transform-origin: bottom;
-        }
-        .music-playing .music-bar-1 { animation: musicBounce 0.7s ease-in-out infinite; }
-        .music-playing .music-bar-2 { animation: musicBounce 0.9s ease-in-out 0.15s infinite; }
-        .music-playing .music-bar-3 { animation: musicBounce 0.6s ease-in-out 0.3s infinite; }
-    </style>
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-audio {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--red);
+      background: #fff;
+      color: var(--red);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-audio.playing {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(198, 40, 40, 0.28);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .hamburger {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 20px;
+      height: 2.2px;
+      background: var(--red);
+      border-radius: 2px;
+      transition: 0.25s;
+    }
+
+    /* 手機版下拉選單 */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 12px 16px 18px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 12px 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .mobile-menu a:last-child {
+      border-bottom: none;
+      color: var(--red);
+    }
+
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+      .hamburger { display: none; }
+      .mobile-menu { display: none !important; }
+      body { padding-bottom: 0; }
+    }
+
+    /* 主視覺 */
+    .hero {
+      background: linear-gradient(135deg, #9B1C1C 0%, #C62828 55%, #B45309 100%);
+      color: #fff;
+      padding: 56px 16px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .anniv-pill {
+      display: inline-block;
+      background: rgba(234, 179, 8, 0.22);
+      border: 1px solid rgba(254, 243, 199, 0.6);
+      color: #FEF08A;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p.subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: #FEF3C7;
+      margin-bottom: 24px;
+    }
+
+    .countdown-box {
+      display: inline-flex;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.24);
+      padding: 12px 20px;
+      border-radius: 16px;
+      margin-bottom: 28px;
+    }
+
+    .cd-item {
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .cd-num {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #FDE047;
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-size: 0.72rem;
+      color: #F3F4F6;
+    }
+
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #451A03;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* 通用區塊 */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 16px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-title .tag {
+      color: var(--red);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.5rem, 3.8vw, 2.2rem);
+      color: var(--text);
+      margin-top: 6px;
+      font-weight: 900;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 0.96rem;
+    }
+
+    /* 三大關卡明顯圖示卡片 */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .stage-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .stage-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .stage-num {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .icon-circle {
+      width: 132px;
+      height: 132px;
+      margin: 12px auto 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,0.85), 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .icon-circle.hat { background: #FEF3C7; border: 3px solid #D97706; }
+    .icon-circle.aodai { background: #FEE2E2; border: 3px solid #C62828; }
+    .icon-circle.talk { background: #DCFCE7; border: 3px solid #2E7D32; }
+
+    .stage-card h3 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .stage-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* 越南會話挑戰 */
+    .phrase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .phrase-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      text-align: left;
+    }
+
+    .phrase-card:active {
+      transform: scale(0.98);
+    }
+
+    .phrase-card.done {
+      border-color: var(--green);
+      background: #F0FDF4;
+    }
+
+    .phrase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .phrase-zh {
+      font-weight: 900;
+      font-size: 1.12rem;
+      color: var(--red);
+    }
+
+    .speak-badge {
+      font-size: 0.8rem;
+      background: var(--gold-soft);
+      color: #92400E;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .phrase-card.done .speak-badge {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .phrase-vi {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .phrase-tip {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .speech-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    /* FB 打卡任務 */
+    .checkin-box {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 2px solid #F59E0B;
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    .checkin-box h3 {
+      font-size: 1.35rem;
+      color: #92400E;
+      margin-bottom: 10px;
+      font-weight: 900;
+    }
+
+    .hashtag-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-tag {
+      background: #fff;
+      border: 1.5px solid #D97706;
+      color: #92400E;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-tag:active {
+      background: #FEF08A;
+    }
+
+    #copy-toast {
+      display: none;
+      margin-top: 12px;
+      font-weight: 700;
+      color: var(--green);
+      font-size: 0.92rem;
+    }
+
+    /* 活動流程 */
+    .timeline {
+      max-width: 720px;
+      margin: 0 auto;
+      border-left: 3px solid var(--red);
+      padding-left: 20px;
+    }
+
+    .tl-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--red);
+    }
+
+    .tl-time {
+      font-weight: 900;
+      color: var(--red);
+      font-size: 0.95rem;
+    }
+
+    .tl-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-top: 2px;
+    }
+
+    /* 線上預約表單 */
+    .form-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      background: #FAF9F6;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 頁尾與手機固定按鈕 */
+    footer {
+      background: #1F2937;
+      color: #E5E7EB;
+      text-align: center;
+      padding: 32px 16px;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #FDE047;
+    }
+
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .mobile-bar button,
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 11px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .mobile-bar .m-audio {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .mobile-bar .m-audio.playing {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .mobile-bar .m-book {
+      background: var(--red);
+      color: #fff;
+    }
+
+    @media (min-width: 860px) {
+      .mobile-bar { display: none; }
+    }
+
+    /* 彈窗 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 400px;
+      width: 100%;
+      padding: 26px 22px;
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      color: var(--green);
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+  </style>
 </head>
-<body class="bg-vn-paper bg-paper-texture antialiased pb-20 md:pb-0">
+<body>
 
-    <!-- 1. 置頂導覽列 (Navigation Bar) -->
-    <header class="fixed top-0 left-0 right-0 z-50 nav-glass border-b border-vn-gold/30 shadow-sm transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
-                <!-- 左側 Logo -->
-                <a href="#" class="flex items-center gap-2.5 group">
-                    <!-- 蓮花 SVG Logo -->
-                    <svg class="w-9 h-9 text-vn-red group-hover:scale-105 transition-transform shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M32 10C26 22 24 34 32 46C40 34 38 22 32 10Z" fill="#C62828"/>
-                        <path d="M32 46C20 42 14 30 14 20C22 24 28 34 32 46Z" fill="#EAB308" fill-opacity="0.9"/>
-                        <path d="M32 46C44 42 50 30 50 20C42 24 36 34 32 46Z" fill="#EAB308" fill-opacity="0.9"/>
-                        <path d="M32 48C16 48 6 38 6 30C16 32 24 40 32 48Z" fill="#2E7D32" fill-opacity="0.85"/>
-                        <path d="M32 48C48 48 58 38 58 30C48 32 40 40 32 48Z" fill="#2E7D32" fill-opacity="0.85"/>
-                    </svg>
-                    <div class="flex flex-col">
-                        <span class="font-serif font-bold text-sm sm:text-base md:text-lg text-vn-red tracking-wide leading-tight">萬能工商 57 週年校慶</span>
-                        <span class="text-[11px] md:text-xs text-vn-ink/80 tracking-widest font-medium">越南文化體驗館｜資訊 × 餐飲</span>
-                    </div>
-                </a>
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <span>越南文化體驗館</span>
+        <span class="brand-badge">57週年校慶</span>
+      </a>
 
-                <!-- 右側電腦版導覽連結 + 背景音樂開關 -->
-                <nav class="hidden lg:flex items-center gap-5">
-                    <a href="#experiences" class="text-sm font-medium text-vn-ink/85 hover:text-vn-red transition-colors">關卡介紹</a>
-                    <a href="#phrases" class="text-sm font-medium text-vn-ink/85 hover:text-vn-red transition-colors">越南會話</a>
-                    <a href="#checkin" class="text-sm font-medium text-vn-ink/85 hover:text-vn-red transition-colors">打卡任務</a>
-                    <a href="#schedule" class="text-sm font-medium text-vn-ink/85 hover:text-vn-red transition-colors">活動流程</a>
-                    <a href="#register" class="bg-vn-red hover:bg-vn-red-dark text-white text-sm font-medium px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
-                        線上預約
-                    </a>
-                    <!-- 背景音樂開關按鈕 -->
-                    <button id="bgm-toggle-btn" type="button" aria-label="背景音樂開關"
-                        class="flex items-center gap-2 bg-vn-gold/20 hover:bg-vn-gold/35 border border-vn-gold text-vn-ink text-xs font-bold px-3.5 py-2 rounded-full transition-all shadow-sm">
-                        <span class="flex items-end gap-0.5 h-3" id="bgm-bars">
-                            <span class="music-bar music-bar-1"></span>
-                            <span class="music-bar music-bar-2"></span>
-                            <span class="music-bar music-bar-3"></span>
-                        </span>
-                        <span id="bgm-status-text">音樂：關</span>
-                    </button>
-                </nav>
+      <ul class="nav-links">
+        <li><a href="#stages">三大關卡</a></li>
+        <li><a href="#phrases">越南會話</a></li>
+        <li><a href="#checkin">打卡任務</a></li>
+        <li><a href="#schedule">活動流程</a></li>
+        <li><a href="#register">線上預約</a></li>
+      </ul>
 
-                <!-- 手機版右側按鈕群 (音樂開關 + 漢堡選單) -->
-                <div class="flex lg:hidden items-center gap-2">
-                    <button id="bgm-toggle-mobile" type="button" aria-label="背景音樂開關"
-                        class="flex items-center gap-1.5 bg-vn-gold/25 border border-vn-gold text-vn-ink text-xs font-bold px-2.5 py-1.5 rounded-full">
-                        <span class="flex items-end gap-0.5 h-3" id="bgm-bars-mobile">
-                            <span class="music-bar music-bar-1"></span>
-                            <span class="music-bar music-bar-2"></span>
-                            <span class="music-bar music-bar-3"></span>
-                        </span>
-                        <span id="bgm-status-mobile">關</span>
-                    </button>
-                    <button id="mobile-menu-btn" aria-label="開啟選單" class="p-2 rounded-lg text-vn-red hover:bg-vn-red/10 transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 手機版下拉選單 -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-vn-paper border-b border-vn-gold/30 shadow-lg px-4 pt-2 pb-4 space-y-2">
-            <a href="#experiences" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-vn-ink hover:bg-vn-red/10 hover:text-vn-red">關卡介紹</a>
-            <a href="#phrases" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-vn-ink hover:bg-vn-red/10 hover:text-vn-red">越南會話</a>
-            <a href="#checkin" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-vn-ink hover:bg-vn-red/10 hover:text-vn-red">打卡任務</a>
-            <a href="#schedule" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-vn-ink hover:bg-vn-red/10 hover:text-vn-red">活動流程</a>
-            <a href="#register" class="mobile-link block text-center mt-2 bg-vn-red text-white px-4 py-2.5 rounded-full font-medium shadow">立即線上預約</a>
-        </div>
-    </header>
-
-    <!-- 2. 主視覺橫幅 (Hero Section) -->
-    <section class="relative pt-24 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-gradient-to-br from-[#7F1D1D] via-vn-red to-[#9A3412] text-white">
-        <!-- 裝飾性會安古鎮燈籠 SVG (左) -->
-        <div class="absolute top-12 left-3 md:left-12 opacity-90 pointer-events-none animate-sway">
-            <svg class="w-16 h-32 md:w-24 md:h-48 drop-shadow-2xl" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="50" y1="0" x2="50" y2="35" stroke="#FDE047" stroke-width="2"/>
-                <rect x="38" y="35" width="24" height="8" rx="2" fill="#EAB308"/>
-                <ellipse cx="50" cy="85" rx="34" ry="42" fill="#EAB308"/>
-                <ellipse cx="50" cy="85" rx="22" ry="42" fill="#FDE047" fill-opacity="0.45"/>
-                <line x1="50" y1="43" x2="50" y2="127" stroke="#C62828" stroke-width="1.5" stroke-opacity="0.4"/>
-                <rect x="38" y="127" width="24" height="8" rx="2" fill="#C62828"/>
-                <line x1="50" y1="135" x2="50" y2="175" stroke="#FDE047" stroke-width="3"/>
-                <circle cx="50" cy="142" r="4" fill="#FDE047"/>
-            </svg>
-        </div>
-
-        <!-- 裝飾性會安古鎮燈籠 SVG (右) -->
-        <div class="absolute top-16 right-4 md:right-14 opacity-85 pointer-events-none animate-sway-delayed">
-            <svg class="w-14 h-28 md:w-20 md:h-40 drop-shadow-2xl" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="50" y1="0" x2="50" y2="40" stroke="#FDE047" stroke-width="2"/>
-                <rect x="36" y="40" width="28" height="8" rx="2" fill="#2E7D32"/>
-                <path d="M50 48C82 65 82 115 50 132C18 115 18 65 50 48Z" fill="#DC2626" stroke="#FDE047" stroke-width="2"/>
-                <ellipse cx="50" cy="90" rx="14" ry="40" fill="#FDE047" fill-opacity="0.25"/>
-                <rect x="38" y="132" width="24" height="8" rx="2" fill="#EAB308"/>
-                <line x1="50" y1="140" x2="50" y2="180" stroke="#FDE047" stroke-width="3"/>
-            </svg>
-        </div>
-
-        <!-- 背景斗笠與蓮花紋飾 -->
-        <div class="absolute bottom-0 right-0 opacity-10 pointer-events-none translate-x-12 translate-y-12">
-            <svg class="w-72 h-72 md:w-96 md:h-96" viewBox="0 0 200 200" fill="none">
-                <circle cx="100" cy="100" r="90" stroke="#FDE047" stroke-width="2" stroke-dasharray="6 6"/>
-                <path d="M100 25L180 145H20L100 25Z" stroke="#FAF7F2" stroke-width="3"/>
-                <line x1="100" y1="25" x2="60" y2="145" stroke="#FAF7F2" stroke-width="1.5"/>
-                <line x1="100" y1="25" x2="100" y2="145" stroke="#FAF7F2" stroke-width="1.5"/>
-                <line x1="100" y1="25" x2="140" y2="145" stroke="#FAF7F2" stroke-width="1.5"/>
-            </svg>
-        </div>
-
-        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <!-- 活動日期標籤 -->
-            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-vn-gold/60 rounded-full px-5 py-1.5 mb-6 shadow-lg">
-                <span class="w-2.5 h-2.5 rounded-full bg-vn-gold animate-pulse"></span>
-                <span class="text-xs sm:text-sm font-bold tracking-wider text-vn-gold-light">🎉 萬能工商 57 週年校慶特別企劃</span>
-            </div>
-
-            <!-- 主標題 -->
-            <h1 class="font-serif font-black text-3xl sm:text-5xl md:text-6xl tracking-tight leading-tight mb-4 drop-shadow-md">
-                走進越南・感受五感文化之旅
-            </h1>
-            
-            <!-- 副標題 -->
-            <p class="text-base sm:text-xl md:text-2xl text-vn-paper/95 font-light tracking-wide mb-8 md:mb-10">
-                115 年 12 月 24 日（四）｜資訊科 × 餐飲科 聯合主辦
-            </p>
-
-            <!-- CTA 按鈕群 -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-                <a href="#experiences" class="w-full sm:w-auto bg-vn-gold hover:bg-yellow-400 text-vn-ink font-bold text-base md:text-lg px-8 py-3.5 rounded-full shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                    <span>查看體驗關卡</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
-                </a>
-                <a href="#register" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/40 text-white font-medium text-base md:text-lg px-8 py-3.5 rounded-full transition-all flex items-center justify-center gap-2">
-                    <span>立即預約體驗</span>
-                </a>
-            </div>
-
-            <!-- 倒數計時器區塊 (目標: 2026-12-24 09:30:00) -->
-            <div class="max-w-2xl mx-auto bg-black/25 backdrop-blur-md border border-vn-gold/40 rounded-2xl p-5 sm:p-6 shadow-2xl">
-                <p id="countdown-title" class="text-xs sm:text-sm text-vn-gold-light tracking-widest uppercase mb-3 font-medium">
-                    距離開館倒數（2026/12/24 09:30）
-                </p>
-                <div id="countdown-timer" class="grid grid-cols-4 gap-2 sm:gap-4">
-                    <div class="bg-white/10 rounded-xl py-3 px-2 border border-white/10">
-                        <div id="cd-days" class="font-serif font-bold text-2xl sm:text-4xl text-white">00</div>
-                        <div class="text-[11px] sm:text-xs text-vn-paper/80 mt-1">天</div>
-                    </div>
-                    <div class="bg-white/10 rounded-xl py-3 px-2 border border-white/10">
-                        <div id="cd-hours" class="font-serif font-bold text-2xl sm:text-4xl text-white">00</div>
-                        <div class="text-[11px] sm:text-xs text-vn-paper/80 mt-1">時</div>
-                    </div>
-                    <div class="bg-white/10 rounded-xl py-3 px-2 border border-white/10">
-                        <div id="cd-minutes" class="font-serif font-bold text-2xl sm:text-4xl text-white">00</div>
-                        <div class="text-[11px] sm:text-xs text-vn-paper/80 mt-1">分</div>
-                    </div>
-                    <div class="bg-white/10 rounded-xl py-3 px-2 border border-white/10">
-                        <div id="cd-seconds" class="font-serif font-bold text-2xl sm:text-4xl text-vn-gold-light">00</div>
-                        <div class="text-[11px] sm:text-xs text-vn-paper/80 mt-1">秒</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 底部波浪分隔線 -->
-        <div class="absolute bottom-0 left-0 right-0 leading-none">
-            <svg class="w-full h-6 md:h-10 fill-vn-paper" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.11,140.83,94.17,208.18,70.28,247.37,56.39,283.48,63.48,321.39,56.44Z"></path>
-            </svg>
-        </div>
-    </section>
-
-    <!-- 3. 關於活動 -->
-    <section id="about" class="py-14 md:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
-        <div class="text-center max-w-3xl mx-auto mb-10">
-            <span class="text-vn-green font-medium text-sm tracking-widest uppercase">About The Event</span>
-            <h2 class="font-serif font-bold text-3xl md:text-4xl text-vn-red mt-2 mb-4">校園跨科合作・體驗多元文化</h2>
-            <div class="w-16 h-1 bg-vn-gold mx-auto rounded-full mb-5"></div>
-            <p class="text-vn-ink/80 text-base md:text-lg leading-relaxed">
-                由<strong class="text-vn-red">萬能工商 資訊科 × 餐飲科</strong>共同籌辦的「越南文化體驗館」，邀請全校師生與貴賓於 115 年 12 月 24 日一起走進溫潤的南國風情。只要完成三大體驗關卡並拍照上傳 FB 打卡標記，即可順利通關領取好禮！
-            </p>
-        </div>
-    </section>
-
-    <!-- 4. 三大體驗關卡 (Experience Section) -->
-    <section id="experiences" class="py-16 md:py-24 bg-[#F3ECE1] scroll-mt-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
-                <span class="text-vn-green font-medium text-sm tracking-widest uppercase">Experience Stations</span>
-                <h2 class="font-serif font-bold text-3xl md:text-4xl text-vn-red mt-2 mb-4">三大必玩體驗關卡</h2>
-                <div class="w-16 h-1 bg-vn-gold mx-auto rounded-full mb-4"></div>
-                <p class="text-vn-ink/75 text-sm md:text-base">依序完成三關挑戰，即可參加 FB 打卡通關領好禮！</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- 關卡一：體驗戴斗笠 -->
-                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group flex flex-col border-2 border-vn-gold/40">
-                    <div class="h-52 bg-gradient-to-br from-vn-red via-[#B71C1C] to-[#7F1D1D] flex items-center justify-center relative overflow-hidden">
-                        <!-- 高對比大型斗笠圓形徽章 -->
-                        <div class="w-36 h-36 rounded-full bg-vn-paper border-4 border-vn-gold shadow-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                            <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
-                                <!-- 斗笠主體 -->
-                                <path d="M60 18L110 78H10L60 18Z" fill="#EAB308" stroke="#2C2420" stroke-width="3.5" stroke-linejoin="round"/>
-                                <!-- 竹編紋路 -->
-                                <path d="M60 18L30 78" stroke="#9E1F1F" stroke-width="2.5" stroke-opacity="0.6"/>
-                                <path d="M60 18L48 78" stroke="#9E1F1F" stroke-width="2" stroke-opacity="0.5"/>
-                                <path d="M60 18L60 78" stroke="#9E1F1F" stroke-width="2.5" stroke-opacity="0.6"/>
-                                <path d="M60 18L72 78" stroke="#9E1F1F" stroke-width="2" stroke-opacity="0.5"/>
-                                <path d="M60 18L90 78" stroke="#9E1F1F" stroke-width="2.5" stroke-opacity="0.6"/>
-                                <path d="M22 63H98" stroke="#FAF7F2" stroke-width="3" stroke-dasharray="6 4"/>
-                                <!-- 紅緞帶 -->
-                                <path d="M32 78C42 104 78 104 88 78" stroke="#C62828" stroke-width="5" stroke-linecap="round"/>
-                                <circle cx="60" cy="96" r="5" fill="#C62828"/>
-                            </svg>
-                        </div>
-                        <span class="absolute top-4 left-4 bg-vn-gold text-vn-ink font-black text-xs px-3.5 py-1.5 rounded-full shadow">關卡一</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="font-serif font-bold text-2xl text-vn-red mb-1">體驗戴斗笠（Nón Lá）</h3>
-                        <p class="text-xs font-bold text-vn-green mb-3">傳統工藝 × 配戴拍照</p>
-                        <p class="text-vn-ink/80 text-sm leading-relaxed flex-1">
-                            親手試戴傳統越南斗笠與紅緞帶，認識越南斗笠工藝與文化背景，現場提供豐富拍照道具，讓你一秒化身越南文青！
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 關卡二：與奧黛同學合影 -->
-                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group flex flex-col border-2 border-vn-gold/40">
-                    <div class="h-52 bg-gradient-to-br from-vn-green via-[#256D29] to-[#144D18] flex items-center justify-center relative overflow-hidden">
-                        <!-- 高對比大型奧黛服飾圓形徽章 -->
-                        <div class="w-36 h-36 rounded-full bg-vn-paper border-4 border-vn-gold shadow-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                            <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
-                                <!-- 奧黛長褲 (米白) -->
-                                <path d="M46 72L42 108H56L60 80L64 108H78L74 72H46Z" fill="#FAF7F2" stroke="#2C2420" stroke-width="2.5" stroke-linejoin="round"/>
-                                <!-- 奧黛上衣長擺 (越南紅) -->
-                                <path d="M46 26L28 42L36 52L46 44V64L34 102H58L60 66L62 102H86L74 64V44L84 52L92 42L74 26L60 32L46 26Z" fill="#C62828" stroke="#2C2420" stroke-width="3" stroke-linejoin="round"/>
-                                <!-- 奧黛立領與金邊盤扣 -->
-                                <rect x="52" y="20" width="16" height="9" rx="3" fill="#EAB308" stroke="#2C2420" stroke-width="2"/>
-                                <path d="M60 29L68 42V60" stroke="#FDE047" stroke-width="3" stroke-linecap="round"/>
-                                <circle cx="66" cy="36" r="2.2" fill="#FDE047"/>
-                                <circle cx="68" cy="46" r="2.2" fill="#FDE047"/>
-                            </svg>
-                        </div>
-                        <span class="absolute top-4 left-4 bg-vn-gold text-vn-ink font-black text-xs px-3.5 py-1.5 rounded-full shadow">關卡二</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="font-serif font-bold text-2xl text-vn-red mb-1">與奧黛同學合影（Áo Dài）</h3>
-                        <p class="text-xs font-bold text-vn-green mb-3">傳統服飾 × 最美瞬間</p>
-                        <p class="text-vn-ink/80 text-sm leading-relaxed flex-1">
-                            與身穿優雅越南傳統服飾「奧黛」的萬能工商同學近距離合影留念。別忘了這張合照就是 FB 打卡的通關必備相片喔！
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 關卡三：說越南話挑戰 -->
-                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group flex flex-col border-2 border-vn-gold/40">
-                    <div class="h-52 bg-gradient-to-br from-[#D97706] via-[#B45309] to-[#78350F] flex items-center justify-center relative overflow-hidden">
-                        <!-- 高對比大型對話氣泡 + 越南紅星/麥克風徽章 -->
-                        <div class="w-36 h-36 rounded-full bg-vn-paper border-4 border-vn-gold shadow-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                            <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
-                                <!-- 對話氣泡 (越南紅) -->
-                                <path d="M18 32C18 23.1634 25.1634 16 34 16H86C94.8366 16 102 23.1634 102 32V68C102 76.8366 94.8366 84 86 84H54L30 102V84H34C25.1634 84 18 76.8366 18 68V32Z" fill="#C62828" stroke="#2C2420" stroke-width="3.5" stroke-linejoin="round"/>
-                                <!-- 金黃五角星 -->
-                                <path d="M44 33L47.5 43H58L49.5 49.5L52.8 60L44 53.5L35.2 60L38.5 49.5L30 43H40.5L44 33Z" fill="#FDE047"/>
-                                <!-- 麥克風圖示 -->
-                                <rect x="68" y="30" width="16" height="26" rx="8" fill="#FAF7F2" stroke="#2C2420" stroke-width="2.5"/>
-                                <path d="M63 48C63 55.1797 68.8203 61 76 61C83.1797 61 89 55.1797 89 48" stroke="#FDE047" stroke-width="3" stroke-linecap="round"/>
-                                <line x1="76" y1="61" x2="76" y2="70" stroke="#FDE047" stroke-width="3" stroke-linecap="round"/>
-                                <line x1="69" y1="70" x2="83" y2="70" stroke="#FDE047" stroke-width="3" stroke-linecap="round"/>
-                            </svg>
-                        </div>
-                        <span class="absolute top-4 left-4 bg-vn-gold text-vn-ink font-black text-xs px-3.5 py-1.5 rounded-full shadow">關卡三</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="font-serif font-bold text-2xl text-vn-red mb-1">說越南話挑戰</h3>
-                        <p class="text-xs font-bold text-vn-green mb-3">互動學習 × 開口說越語</p>
-                        <p class="text-vn-ink/80 text-sm leading-relaxed mb-4">
-                            現場學習並唸出基本越南語問候（包含「你好、謝謝、老師好、謝謝老師、高興」），即可順利通過第三關挑戰！
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 互動式基本越南會話練習區 -->
-            <div id="phrases" class="mt-12 bg-white rounded-3xl p-6 md:p-8 shadow-xl border-2 border-vn-gold/40 scroll-mt-24">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-vn-gold/25">
-                    <div>
-                        <h3 class="font-serif font-bold text-xl md:text-2xl text-vn-red">關卡三練習：基本越南會話挑戰卡片</h3>
-                        <p class="text-xs md:text-sm text-vn-ink/70 mt-1">點擊任意卡片即可切換查看諧音、標記「已練習✓」，並播放瀏覽器語音朗讀</p>
-                    </div>
-                    <span id="practice-counter" class="inline-flex items-center gap-1.5 bg-vn-green/15 text-vn-green text-xs font-bold px-3.5 py-1.5 rounded-full self-start sm:self-auto">
-                        已練習：1 / 5
-                    </span>
-                </div>
-
-                <!-- 5 張互動學習卡片 -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
-                    <button type="button" class="phrase-card active relative text-left p-4 rounded-2xl border-2 border-gray-200 hover:border-vn-red/50 transition-all"
-                        data-id="1" data-vn="Xin chào" data-speak="Xin chào" data-zh="你好" data-pron="新找 (Xīn zhǎo)" data-note="最實用的日常問候語，對同學、朋友或貴賓皆可使用。">
-                        <span class="practiced-badge absolute top-2.5 right-2.5 bg-vn-green text-white text-[10px] font-bold px-2 py-0.5 rounded-full">已練習✓</span>
-                        <div class="text-xs text-vn-ink/50 mb-1">日常問候</div>
-                        <div class="font-serif font-bold text-lg text-vn-red">Xin chào</div>
-                        <div class="text-sm font-medium text-vn-ink/85 mt-0.5">你好</div>
-                    </button>
-
-                    <button type="button" class="phrase-card relative text-left p-4 rounded-2xl border-2 border-gray-200 hover:border-vn-red/50 transition-all"
-                        data-id="2" data-vn="Cảm ơn" data-speak="Cảm ơn" data-zh="謝謝" data-pron="感恩 (Gǎn ēn)" data-note="發音非常像中文的「感恩」，道謝時加上微笑超親切！">
-                        <span class="practiced-badge hidden absolute top-2.5 right-2.5 bg-vn-green text-white text-[10px] font-bold px-2 py-0.5 rounded-full">已練習✓</span>
-                        <div class="text-xs text-vn-ink/50 mb-1">禮貌用語</div>
-                        <div class="font-serif font-bold text-lg text-vn-red">Cảm ơn</div>
-                        <div class="text-sm font-medium text-vn-ink/85 mt-0.5">謝謝</div>
-                    </button>
-
-                    <button type="button" class="phrase-card relative text-left p-4 rounded-2xl border-2 border-gray-200 hover:border-vn-red/50 transition-all"
-                        data-id="3" data-vn="Chào thầy / Chào cô" data-speak="Chào thầy. Chào cô." data-zh="老師好" data-pron="找泰（男）/ 找姑（女）" data-note="分別對男老師使用「Chào thầy」，對女老師使用「Chào cô」。">
-                        <span class="practiced-badge hidden absolute top-2.5 right-2.5 bg-vn-green text-white text-[10px] font-bold px-2 py-0.5 rounded-full">已練習✓</span>
-                        <div class="text-xs text-vn-ink/50 mb-1">尊師問候</div>
-                        <div class="font-serif font-bold text-base text-vn-red leading-snug">Chào thầy / Chào cô</div>
-                        <div class="text-sm font-medium text-vn-ink/85 mt-0.5">老師好</div>
-                    </button>
-
-                    <button type="button" class="phrase-card relative text-left p-4 rounded-2xl border-2 border-gray-200 hover:border-vn-red/50 transition-all"
-                        data-id="4" data-vn="Cảm ơn thầy / Cảm ơn cô" data-speak="Cảm ơn thầy. Cảm ơn cô." data-zh="謝謝老師" data-pron="感恩泰（男）/ 感恩姑（女）" data-note="向男老師道謝說「Cảm ơn thầy」，向女老師道謝說「Cảm ơn cô」。">
-                        <span class="practiced-badge hidden absolute top-2.5 right-2.5 bg-vn-green text-white text-[10px] font-bold px-2 py-0.5 rounded-full">已練習✓</span>
-                        <div class="text-xs text-vn-ink/50 mb-1">尊師道謝</div>
-                        <div class="font-serif font-bold text-base text-vn-red leading-snug">Cảm ơn thầy / Cảm ơn cô</div>
-                        <div class="text-sm font-medium text-vn-ink/85 mt-0.5">謝謝老師</div>
-                    </button>
-
-                    <button type="button" class="phrase-card relative text-left p-4 rounded-2xl border-2 border-gray-200 hover:border-vn-red/50 transition-all"
-                        data-id="5" data-vn="Vui quá / Rất vui" data-speak="Vui quá. Rất vui." data-zh="高興／很開心" data-pron="威瓜 / 勒威" data-note="在萬能工商 57 週年校慶玩得超開心時，大聲說出「Vui quá」吧！">
-                        <span class="practiced-badge hidden absolute top-2.5 right-2.5 bg-vn-green text-white text-[10px] font-bold px-2 py-0.5 rounded-full">已練習✓</span>
-                        <div class="text-xs text-vn-ink/50 mb-1">情緒表達</div>
-                        <div class="font-serif font-bold text-base text-vn-red leading-snug">Vui quá / Rất vui</div>
-                        <div class="text-sm font-medium text-vn-ink/85 mt-0.5">高興／很開心</div>
-                    </button>
-                </div>
-
-                <!-- 當前選中卡片的詳情顯示面板 -->
-                <div class="bg-vn-paper rounded-2xl p-5 md:p-6 border border-vn-gold/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div class="space-y-1.5">
-                        <div class="flex flex-wrap items-baseline gap-3">
-                            <span id="phrase-display-vn" class="font-serif font-black text-2xl md:text-3xl text-vn-red">Xin chào</span>
-                            <span id="phrase-display-zh" class="font-bold text-lg text-vn-green">你好</span>
-                        </div>
-                        <div class="text-sm md:text-base text-vn-ink">
-                            <span class="font-bold text-vn-ink/70">中文諧音：</span>
-                            <span id="phrase-display-pron" class="bg-vn-gold/25 px-2.5 py-0.5 rounded-lg font-medium">新找 (Xīn zhǎo)</span>
-                        </div>
-                        <p id="phrase-display-note" class="text-xs md:text-sm text-vn-ink/75 pt-1">
-                            最實用的日常問候語，對同學、朋友或貴賓皆可使用。
-                        </p>
-                    </div>
-                    <button type="button" id="speak-phrase-btn" class="shrink-0 bg-vn-red hover:bg-vn-red-dark text-white font-bold text-sm px-5 py-3 rounded-xl shadow flex items-center justify-center gap-2 transition-all active:scale-95">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
-                        </svg>
-                        <span>朗讀發音 (vi-VN)</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. 通關打卡任務區 (Challenge / Check-in Section) -->
-    <section id="checkin" class="py-16 md:py-24 bg-gradient-to-br from-[#9E1F1F] via-vn-red to-[#7F1D1D] text-white scroll-mt-20 relative overflow-hidden">
-        <!-- 裝飾圓環 -->
-        <div class="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-vn-gold/10 pointer-events-none"></div>
-        <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-vn-gold/10 pointer-events-none"></div>
-
-        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-10">
-                <span class="inline-block bg-vn-gold text-vn-ink font-bold text-xs px-3.5 py-1 rounded-full tracking-wider mb-3">通關必備任務</span>
-                <h2 class="font-serif font-black text-3xl md:text-4xl text-white mb-4">🎉 闖關成功！FB 打卡領好禮</h2>
-                <p class="text-vn-paper/95 text-base md:text-lg leading-relaxed">
-                    完成以上三大體驗並通過基本越南會話挑戰者，請將<strong class="text-vn-gold-light">「戴斗笠與奧黛同學的合影相片」</strong>上傳至 Facebook（FB）公開打卡！
-                </p>
-            </div>
-
-            <!-- 4 步驟引導 -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-                <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5">
-                    <div class="w-8 h-8 rounded-full bg-vn-gold text-vn-ink font-black flex items-center justify-center mb-3">1</div>
-                    <h3 class="font-bold text-base text-vn-gold-light mb-1">完成三關體驗</h3>
-                    <p class="text-xs text-vn-paper/85 leading-relaxed">戴斗笠、與奧黛同學合影、通過基本越南會話挑戰。</p>
-                </div>
-                <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5">
-                    <div class="w-8 h-8 rounded-full bg-vn-gold text-vn-ink font-black flex items-center justify-center mb-3">2</div>
-                    <h3 class="font-bold text-base text-vn-gold-light mb-1">上傳合照至 FB</h3>
-                    <p class="text-xs text-vn-paper/85 leading-relaxed">將您的斗笠×奧黛合影相片上傳至 Facebook 設為公開貼文。</p>
-                </div>
-                <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5">
-                    <div class="w-8 h-8 rounded-full bg-vn-gold text-vn-ink font-black flex items-center justify-center mb-3">3</div>
-                    <h3 class="font-bold text-base text-vn-gold-light mb-1">標記科別打卡</h3>
-                    <p class="text-xs text-vn-paper/85 leading-relaxed">務必標記「萬能工商資訊科」或「萬能工商餐飲科」。</p>
-                </div>
-                <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5">
-                    <div class="w-8 h-8 rounded-full bg-vn-gold text-vn-ink font-black flex items-center justify-center mb-3">4</div>
-                    <h3 class="font-bold text-base text-vn-gold-light mb-1">工作人員確認</h3>
-                    <p class="text-xs text-vn-paper/85 leading-relaxed">出示 FB 打卡畫面給現場工作人員確認，即可完成通關！</p>
-                </div>
-            </div>
-
-            <!-- 必標記 Hashtag 一鍵複製區 -->
-            <div class="bg-white text-vn-ink rounded-3xl p-6 md:p-8 shadow-2xl border-2 border-vn-gold/60">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-                    <div>
-                        <h3 class="font-serif font-bold text-xl text-vn-red">FB 打卡必標記標籤（點擊可直接複製）</h3>
-                        <p class="text-xs md:text-sm text-vn-ink/70 mt-1">手機操作超方便，一鍵複製貼上到 Facebook 貼文即可完成標記！</p>
-                    </div>
-                    <button type="button" id="copy-all-tags-btn" class="bg-vn-green hover:bg-[#236327] text-white font-bold text-sm px-5 py-2.5 rounded-full shadow transition-all active:scale-95 shrink-0">
-                        一鍵複製全部標籤
-                    </button>
-                </div>
-
-                <div class="flex flex-wrap gap-3">
-                    <button type="button" class="copy-tag-btn flex items-center gap-2 bg-vn-paper hover:bg-vn-gold/20 border border-vn-gold/50 text-vn-red font-bold text-sm md:text-base px-4 py-2.5 rounded-xl transition-all active:scale-95" data-tag="#萬能工商資訊科">
-                        <span>#萬能工商資訊科</span>
-                        <svg class="w-4 h-4 text-vn-ink/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                    </button>
-                    <button type="button" class="copy-tag-btn flex items-center gap-2 bg-vn-paper hover:bg-vn-gold/20 border border-vn-gold/50 text-vn-red font-bold text-sm md:text-base px-4 py-2.5 rounded-xl transition-all active:scale-95" data-tag="#萬能工商餐飲科">
-                        <span>#萬能工商餐飲科</span>
-                        <svg class="w-4 h-4 text-vn-ink/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                    </button>
-                    <button type="button" class="copy-tag-btn flex items-center gap-2 bg-vn-paper hover:bg-vn-gold/20 border border-vn-gold/50 text-vn-red font-bold text-sm md:text-base px-4 py-2.5 rounded-xl transition-all active:scale-95" data-tag="#萬能工商57週年校慶">
-                        <span>#萬能工商57週年校慶</span>
-                        <svg class="w-4 h-4 text-vn-ink/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                    </button>
-                    <button type="button" class="copy-tag-btn flex items-center gap-2 bg-vn-paper hover:bg-vn-gold/20 border border-vn-gold/50 text-vn-red font-bold text-sm md:text-base px-4 py-2.5 rounded-xl transition-all active:scale-95" data-tag="#越南文化體驗館">
-                        <span>#越南文化體驗館</span>
-                        <svg class="w-4 h-4 text-vn-ink/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                    </button>
-                </div>
-
-                <!-- 複製成功提示訊息 -->
-                    <h3 class="font-serif font-bold text-lg md:text-xl text-vn-ink mt-1">萬能工商 57 週年校慶開幕與文化導覽</h3>
-                    <p class="text-sm text-vn-ink/70 mt-1">萬能工商 57 週年校慶開幕致詞，並介紹今日資訊科 × 餐飲科三大闖關體驗與 FB 打卡規則。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. 活動當日流程 (Timeline 時間軸 + 互動篩選) -->
-    <section id="schedule" class="py-16 md:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
-        <div class="text-center mb-10">
-            <span class="text-vn-green font-medium text-sm tracking-widest uppercase">Schedule</span>
-            <h2 class="font-serif font-bold text-3xl md:text-4xl text-vn-red mt-2 mb-4">活動當日流程</h2>
-            <div class="w-16 h-1 bg-vn-gold mx-auto rounded-full mb-6"></div>
-            <p class="text-vn-ink/75 text-sm md:text-base">115 年 12 月 24 日（星期四）萬能工商 盛大舉行</p>
-        </div>
-
-        <!-- 互動篩選標籤 -->
-        <div class="flex flex-wrap justify-center gap-3 mb-10">
-            <button data-filter="all" class="schedule-tab bg-vn-red text-white px-5 py-2 rounded-full text-sm font-medium shadow transition-all">
-                全部行程
-            </button>
-            <button data-filter="morning" class="schedule-tab bg-white text-vn-ink/80 hover:bg-vn-red/10 border border-vn-gold/40 px-5 py-2 rounded-full text-sm font-medium transition-all">
-                上午場
-            </button>
-            <button data-filter="afternoon" class="schedule-tab bg-white text-vn-ink/80 hover:bg-vn-red/10 border border-vn-gold/40 px-5 py-2 rounded-full text-sm font-medium transition-all">
-                下午場
-            </button>
-        </div>
-
-        <!-- 時間軸列表 -->
-        <div class="relative border-l-2 border-vn-gold/60 ml-4 md:ml-8 space-y-6">
-            <!-- 項目 1 -->
-            <div class="timeline-item relative pl-8 md:pl-10 fade-in-up" data-session="morning">
-                <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-vn-red border-2 border-white shadow"></span>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-vn-gold/25 hover:border-vn-red/40 transition-colors">
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                        <span class="text-sm font-bold text-vn-red bg-vn-red/10 px-3 py-0.5 rounded-full">09:30 - 10:00</span>
-                        <span class="text-xs text-vn-green font-medium border border-vn-green/30 px-2 py-0.5 rounded">上午場</span>
-                    </div>
-                    <h3 class="font-serif font-bold text-lg md:text-xl text-vn-ink mt-1">開館迎賓與報到</h3>
-                    <p class="text-sm text-vn-ink/70 mt-1">憑線上預約編號完成報到，領取闖關集章卡與活動說明。</p>
-                </div>
-            </div>
-
-            <!-- 項目 2 -->
-            <div class="timeline-item relative pl-8 md:pl-10 fade-in-up" data-session="morning">
-                <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-vn-gold border-2 border-white shadow"></span>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-vn-gold/25 hover:border-vn-red/40 transition-colors">
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                        <span class="text-sm font-bold text-vn-red bg-vn-red/10 px-3 py-0.5 rounded-full">10:00 - 10:30</span>
-                        <span class="text-xs text-vn-green font-medium border border-vn-green/30 px-2 py-0.5 rounded">上午場</span>
-                    </div>
-                    <h3 class="font-serif font-bold text-lg md:text-xl text-vn-ink mt-1">開幕式與文化導覽</h3>
-                    <p class="text-sm text-vn-ink/70 mt-1">萬能工商資訊科與餐飲科聯合開幕致詞，並介紹今日三大闖關體驗與 FB 打卡規則。</p>
-                </div>
-            </div>
-
-            <!-- 項目 3 -->
-            <div class="timeline-item relative pl-8 md:pl-10 fade-in-up" data-session="morning">
-                <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-vn-green border-2 border-white shadow"></span>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-vn-gold/25 hover:border-vn-red/40 transition-colors">
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                        <span class="text-sm font-bold text-vn-red bg-vn-red/10 px-3 py-0.5 rounded-full">10:30 - 12:00</span>
-                        <span class="text-xs text-vn-green font-medium border border-vn-green/30 px-2 py-0.5 rounded">上午場</span>
-                    </div>
-                    <h3 class="font-serif font-bold text-lg md:text-xl text-vn-ink mt-1">上午場體驗（戴斗笠・奧黛合影・越南會話）</h3>
-                    <p class="text-sm text-vn-ink/70 mt-1">開放預約同學與師長體驗三關，完成後即可上傳 FB 打卡標記並兌換好禮。</p>
-                </div>
-            </div>
-
-            <!-- 項目 4 -->
-            <div class="timeline-item relative pl-8 md:pl-10 fade-in-up" data-session="afternoon">
-                <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-vn-green border-2 border-white shadow"></span>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-vn-gold/25 hover:border-vn-red/40 transition-colors">
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                        <span class="text-sm font-bold text-vn-red bg-vn-red/10 px-3 py-0.5 rounded-full">13:30 - 16:00</span>
-                        <span class="text-xs text-amber-700 font-medium border border-amber-400/50 bg-amber-50 px-2 py-0.5 rounded">下午場</span>
-                    </div>
-                    <h3 class="font-serif font-bold text-lg md:text-xl text-vn-ink mt-1">下午場體驗與 FB 打卡通關兌換</h3>
-                    <p class="text-sm text-vn-ink/70 mt-1">下午場三大關卡持續開放，出示 FB 打卡標記「萬能工商資訊科」或「餐飲科」畫面領取通關好禮。</p>
-                </div>
-            </div>
-
-            <!-- 項目 5 -->
-            <div class="timeline-item relative pl-8 md:pl-10 fade-in-up" data-session="afternoon">
-                <span class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-vn-red border-2 border-white shadow"></span>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-vn-gold/25 hover:border-vn-red/40 transition-colors">
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                        <span class="text-sm font-bold text-vn-red bg-vn-red/10 px-3 py-0.5 rounded-full">16:00 - 16:30</span>
-                        <span class="text-xs text-amber-700 font-medium border border-amber-400/50 bg-amber-50 px-2 py-0.5 rounded">下午場</span>
-                    </div>
-                    <h3 class="font-serif font-bold text-lg md:text-xl text-vn-ink mt-1">閉幕與大合照</h3>
-                    <p class="text-sm text-vn-ink/70 mt-1">全體工作同學、奧黛同學與現場師生大合照，為 115/12/24 越南文化體驗館劃下完美句點。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7. 線上預約表單 (Registration Section) -->
-    <section id="register" class="py-16 md:py-24 bg-gradient-to-b from-[#F3ECE1] to-vn-paper scroll-mt-20">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-3xl shadow-xl border border-vn-gold/30 overflow-hidden">
-                <!-- 表單頂部裝飾 -->
-                <div class="bg-vn-red px-6 py-8 md:px-10 text-center text-white relative">
-                    <h2 class="font-serif font-bold text-2xl md:text-3xl mb-2">線上免費預約體驗</h2>
-                    <p class="text-sm md:text-base text-vn-paper/90">萬能工商 57 週年校慶｜115/12/24 越南文化體驗館</p>
-                </div>
-
-                <!-- 表單內容 -->
-                <form id="booking-form" class="p-6 md:p-10 space-y-6" novalidate>
-                    <!-- 姓名與班級/電話 -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                            <label for="user-name" class="block text-sm font-bold text-vn-ink mb-1.5">姓名 <span class="text-vn-red">*</span></label>
-                            <input type="text" id="user-name" required placeholder="請輸入您的真實姓名"
-                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-vn-red focus:ring-2 focus:ring-vn-red/20 outline-none transition-all">
-                        </div>
-                        <div>
-                            <label for="user-phone" class="block text-sm font-bold text-vn-ink mb-1.5">班級 / 聯絡電話 <span class="text-vn-red">*</span></label>
-                            <input type="text" id="user-phone" required placeholder="例：資訊二甲 / 0912-345-678"
-                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-vn-red focus:ring-2 focus:ring-vn-red/20 outline-none transition-all">
-                        </div>
-                    </div>
-
-                    <!-- Email -->
-                    <div>
-                        <label for="user-email" class="block text-sm font-bold text-vn-ink mb-1.5">Email <span class="text-vn-red">*</span></label>
-                        <input type="email" id="user-email" required placeholder="example@mail.com"
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-vn-red focus:ring-2 focus:ring-vn-red/20 outline-none transition-all">
-                    </div>
-
-                    <!-- 參與梯次與同行人數 -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                            <label for="user-session" class="block text-sm font-bold text-vn-ink mb-1.5">參與梯次 <span class="text-vn-red">*</span></label>
-                            <select id="user-session" required
-                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white focus:border-vn-red focus:ring-2 focus:ring-vn-red/20 outline-none transition-all">
-                                <option value="上午場 (10:30 - 12:00)">上午場 (10:30 - 12:00)</option>
-                                <option value="下午場 (13:30 - 16:00)">下午場 (13:30 - 16:00)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="user-guests" class="block text-sm font-bold text-vn-ink mb-1.5">同行人數（含本人）</label>
-                            <select id="user-guests"
-                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white focus:border-vn-red focus:ring-2 focus:ring-vn-red/20 outline-none transition-all">
-                                <option value="1">1 人</option>
-                                <option value="2">2 人</option>
-                                <option value="3">3 人</option>
-                                <option value="4">4 人</option>
-                                <option value="5">5 人</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- 體驗項目複選 -->
-                    <div>
-                        <span class="block text-sm font-bold text-vn-ink mb-2">想參與的體驗項目（可複選）<span class="text-vn-red">*</span></span>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-vn-red/50 hover:bg-vn-red/5 transition-colors">
-                                <input type="checkbox" name="experience" value="體驗戴斗笠" class="w-4 h-4 accent-vn-red rounded" checked>
-                                <span class="text-sm font-medium text-vn-ink">體驗戴斗笠</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-vn-red/50 hover:bg-vn-red/5 transition-colors">
-                                <input type="checkbox" name="experience" value="與奧黛同學合影" class="w-4 h-4 accent-vn-red rounded" checked>
-                                <span class="text-sm font-medium text-vn-ink">與奧黛同學合影</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-vn-red/50 hover:bg-vn-red/5 transition-colors">
-                                <input type="checkbox" name="experience" value="基本越南會話" class="w-4 h-4 accent-vn-red rounded" checked>
-                                <span class="text-sm font-medium text-vn-ink">基本越南會話</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- 驗證錯誤訊息提示框 -->
-                    <div id="form-error" class="hidden bg-red-50 border border-red-200 text-vn-red text-sm px-4 py-3 rounded-xl"></div>
-
-                    <!-- 送出按鈕 -->
-                    <button type="submit"
-                        class="w-full bg-vn-red hover:bg-vn-red-dark text-white font-bold text-lg py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
-                        確認送出預約
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- 8. 頁尾 (Footer) -->
-    <footer id="info" class="bg-vn-ink text-vn-paper pt-14 pb-10 scroll-mt-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
-                <!-- 活動名稱與理念 -->
-                <div>
-                    <h3 class="font-serif font-bold text-2xl text-vn-gold-light mb-3">越南文化體驗館｜萬能工商</h3>
-                    <p class="text-sm text-vn-paper/75 leading-relaxed mb-4">
-                        戴斗笠、與奧黛同學合影、挑戰基本越南會話！歡迎全校師生與貴賓於 115 年 12 月 24 日蒞臨體驗。
-                    </p>
-                    <p class="text-sm font-medium text-vn-gold">活動日期：115 年 12 月 24 日（星期四）</p>
-                </div>
-
-                <!-- 主辦單位與聯絡資訊 -->
-                <div>
-                    <h4 class="font-bold text-base text-white mb-4">主辦與聯絡資訊</h4>
-                    <ul class="space-y-2.5 text-sm text-vn-paper/80">
-                        <li class="flex items-start gap-2.5">
-                            <svg class="w-5 h-5 text-vn-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                            <span>主辦單位：萬能工商 資訊科 / 餐飲科</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <svg class="w-5 h-5 text-vn-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                            <span>嘉義縣水上鄉萬能工商 校園體驗展區</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- 社群打卡資訊 -->
-                <div>
-                    <h4 class="font-bold text-base text-white mb-4">FB 打卡標籤</h4>
-                    <p class="text-xs text-vn-paper/75 mb-3">通關記得上傳合照並標記：</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-white/10 text-vn-gold-light text-xs px-3 py-1 rounded-full">#萬能工商資訊科</span>
-                        <span class="bg-white/10 text-vn-gold-light text-xs px-3 py-1 rounded-full">#萬能工商餐飲科</span>
-                        <span class="bg-white/10 text-vn-gold-light text-xs px-3 py-1 rounded-full">#萬能工商越南文化體驗館</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="pt-6 text-center text-xs text-vn-paper/50">
-                &copy; 2026 萬能工商 資訊科 × 餐飲科｜115/12/24 越南文化體驗館. All rights reserved.
-            </div>
-        </div>
-    </footer>
-
-    <!-- 手機版底部固定「立即預約 / 通關打卡」浮動按鈕 -->
-    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-vn-paper/95 backdrop-blur-md border-t border-vn-gold/40 p-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.1)] grid grid-cols-2 gap-2">
-        <a href="#register" class="bg-vn-red text-white text-center text-sm font-bold py-2.5 rounded-full shadow active:scale-95 transition-transform">
-            立即預約
-        </a>
-        <a href="#checkin" class="bg-vn-green text-white text-center text-sm font-bold py-2.5 rounded-full shadow active:scale-95 transition-transform">
-            通關打卡
-        </a>
+      <div class="nav-actions">
+        <button type="button" class="btn-audio" id="audioToggleBtn" aria-label="切換背景音樂">
+          <span id="audioIcon">🔇</span>
+          <span id="audioText">背景音</span>
+        </button>
+        <button type="button" class="hamburger" id="menuBtn" aria-label="開啟選單" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
 
-    <!-- 預約成功確認彈窗 (Modal) -->
-    <div id="success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl border-2 border-vn-gold/50 text-center fade-in-up">
-            <div class="w-16 h-16 bg-vn-green/15 text-vn-green rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-                </svg>
-            </div>
-            <h3 class="font-serif font-bold text-2xl text-vn-red mb-1">預約成功！</h3>
-            <p class="text-sm text-vn-ink/70 mb-4">期待於 115/12/24 與您在萬能工商相見</p>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="#stages">🎯 三大體驗關卡</a>
+      <a href="#phrases">🗣️ 基本越南會話挑戰</a>
+      <a href="#checkin">📸 FB 打卡任務</a>
+      <a href="#schedule">⏰ 當日活動流程</a>
+      <a href="#register">📝 免費線上預約</a>
+    </nav>
+  </header>
 
-            <!-- 預約資訊摘要卡片 -->
-            <div class="bg-vn-paper rounded-2xl p-4 text-left text-sm space-y-2 border border-vn-gold/30 mb-4">
-                <div class="flex justify-between">
-                    <span class="text-vn-ink/60">預約編號</span>
-                    <span id="modal-code" class="font-mono font-bold text-vn-red">VN-000000</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-vn-ink/60">預約姓名</span>
-                    <span id="modal-name" class="font-medium text-vn-ink"></span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-vn-ink/60">班級/電話</span>
-                    <span id="modal-phone" class="font-medium text-vn-ink"></span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-vn-ink/60">參與梯次</span>
-                    <span id="modal-session" class="font-medium text-vn-ink"></span>
-                </div>
-                <div class="flex justify-between">
-            // 2.5 Web Audio API 柔和東方/越南五聲音階背景旋律
-            let audioCtx = null;
-            let bgmInterval = null;
-            let isBgmPlaying = false;
-            const pentatonicNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66];
-            let noteIndex = 0;
+  <!-- 主視覺 -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="anniv-pill">萬能工商 57 週年校慶特別企劃｜資訊科 × 餐飲科</div>
+      <h1>115/12/24<br />越南文化體驗館</h1>
+      <p class="subtitle">體驗戴斗笠・與奧黛同學合影・學說基本越南會話<br />通關打卡再享校慶限定好禮！</p>
 
-            const bgmBtnDesktop = document.getElementById('bgm-toggle-btn');
-            const bgmBtnMobile = document.getElementById('bgm-toggle-mobile');
-            const bgmStatusText = document.getElementById('bgm-status-text');
-            const bgmStatusMobile = document.getElementById('bgm-status-mobile');
-            const bgmBars = document.getElementById('bgm-bars');
-            const bgmBarsMobile = document.getElementById('bgm-bars-mobile');
+      <div class="countdown-box" id="countdown">
+        <div class="cd-item"><span class="cd-num" id="cd-days">--</span><span class="cd-label">天</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">時</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">分</span></div>
+        <div class="cd-item"><span class="cd-num" id="cd-secs">--</span><span class="cd-label">秒</span></div>
+      </div>
 
-            function playSoftNote() {
-                if (!audioCtx || !isBgmPlaying) return;
-                const now = audioCtx.currentTime;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
+      <div class="hero-cta">
+        <a href="#register" class="btn-primary">立即預約體驗</a>
+        <a href="#phrases" class="btn-secondary">先練越南會話</a>
+      </div>
+    </div>
+  </section>
 
-                osc.type = 'sine';
-                const freq = pentatonicNotes[noteIndex % pentatonicNotes.length];
-                osc.frequency.setValueAtTime(freq, now);
+  <!-- 三大體驗關卡（大型明顯圖示） -->
+  <section id="stages">
+    <div class="section-title">
+      <span class="tag">EXPERIENCE STAGES</span>
+      <h2>三大闖關體驗</h2>
+      <p>完成三個關卡後，上傳合照至 Facebook 打卡並標記科別即可通關！</p>
+    </div>
 
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.exponentialRampToValueAtTime(0.05, now + 0.08);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+    <div class="cards-grid">
+      <!-- 關卡 1：戴斗笠 -->
+      <div class="stage-card">
+        <span class="stage-num">關卡 1</span>
+        <div class="icon-circle hat">
+          <svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="越南斗笠圖示">
+            <polygon points="60,18 14,82 106,82" fill="#FDE68A" stroke="#92400E" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M60 18L36 82M60 18L60 82M60 18L84 82" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+            <path d="M37 50H83M26 66H94" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
+            <path d="M38 82C44 100 76 100 82 82" stroke="#C62828" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="60" cy="96" r="5" fill="#C62828"/>
+          </svg>
+        </div>
+        <h3>體驗戴斗笠（Nón Lá）</h3>
+        <p>親手戴上越南傳統竹編斗笠，感受南國遮陽工藝的輕盈與美感，拍照超有異國氛圍。</p>
+      </div>
 
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
+      <!-- 關卡 2：奧黛合影 -->
+      <div class="stage-card">
+        <span class="stage-num">關卡 2</span>
+        <div class="icon-circle aodai">
+          <svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="越南奧黛圖示">
+            <circle cx="60" cy="24" r="11" fill="#FDE68A" stroke="#78350F" stroke-width="3.5"/>
+            <path d="M46 39H74L80 58L70 60L68 48V72L78 102H63L60 76L57 102H42L52 72V48L50 60L40 58L46 39Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M52 44H68" stroke="#FDE047" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="60" cy="56" r="3" fill="#FDE047"/>
+            <circle cx="60" cy="66" r="3" fill="#FDE047"/>
+            <rect x="44" y="102" width="13" height="8" rx="3" fill="#FEF3C7" stroke="#92400E" stroke-width="2.5"/>
+            <rect x="63" y="102" width="13" height="8" rx="3" fill="#FEF3C7" stroke="#92400E" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <h3>與奧黛同學合影</h3>
+        <p>與身著傳統優雅「奧黛（Áo Dài）」的萬能工商同學一同合影留念，記錄最美的校慶時刻。</p>
+      </div>
 
-                osc.start(now);
-                osc.stop(now + 1.2);
-                noteIndex++;
-            }
+      <!-- 關卡 3：說越南話 -->
+      <div class="stage-card">
+        <span class="stage-num">關卡 3</span>
+        <div class="icon-circle talk">
+          <svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="說越南話對話框圖示">
+            <rect x="14" y="20" width="92" height="62" rx="18" fill="#16A34A" stroke="#14532D" stroke-width="4"/>
+            <polygon points="36,82 26,102 56,82" fill="#16A34A" stroke="#14532D" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="34" y="76" width="24" height="10" fill="#16A34A"/>
+            <text x="60" y="54" text-anchor="middle" fill="#FEF08A" font-size="22" font-weight="900" font-family="sans-serif">Xin chào</text>
+            <text x="60" y="72" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" font-family="sans-serif">說越南話</text>
+          </svg>
+        </div>
+        <h3>說越南話挑戰</h3>
+        <p>跟著關主或點擊下方語音卡片，大聲唸出「你好、老師好、謝謝老師、高興」等常用會話！</p>
+      </div>
+    </div>
+  </section>
 
-            function toggleBgm() {
-                if (!audioCtx) {
-                    const AudioContext = window.AudioContext || window.webkitAudioContext;
-                    audioCtx = new AudioContext();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
+  <!-- 互動越南會話 -->
+  <section id="phrases">
+    <div class="section-title">
+      <span class="tag">SPEAK VIETNAMESE</span>
+      <h2>基本越南會話挑戰（點擊發音）</h2>
+      <p>點擊任一張卡片即可聽取發音並標記「已練習 ✓」，手機靜音時請先開啟媒體音量。</p>
+    </div>
 
-                isBgmPlaying = !isBgmPlaying;
-                if (isBgmPlaying) {
-                    playSoftNote();
-                    bgmInterval = setInterval(playSoftNote, 950);
-                    bgmStatusText.textContent = '音樂：開';
-                    bgmStatusMobile.textContent = '開';
-                    bgmBars.classList.add('music-playing');
-                    bgmBarsMobile.classList.add('music-playing');
-                } else {
-                    clearInterval(bgmInterval);
-                    bgmStatusText.textContent = '音樂：關';
-                    bgmStatusMobile.textContent = '關';
-                    bgmBars.classList.remove('music-playing');
-                    bgmBarsMobile.classList.remove('music-playing');
-                }
-            }
+    <div class="phrase-grid">
+      <button type="button" class="phrase-card" data-vi="Xin chào">
+        <div class="phrase-top">
+          <span class="phrase-zh">你好</span>
+          <span class="speak-badge">🔊 點擊發音</span>
+        </div>
+        <div class="phrase-vi">Xin chào</div>
+        <div class="phrase-tip">諧音：新 照（打招呼最常用）</div>
+      </button>
 
-            bgmBtnDesktop.addEventListener('click', toggleBgm);
-            bgmBtnMobile.addEventListener('click', toggleBgm);
+      <button type="button" class="phrase-card" data-vi="Cảm ơn">
+        <div class="phrase-top">
+          <span class="phrase-zh">謝謝</span>
+          <span class="speak-badge">🔊 點擊發音</span>
+        </div>
+        <div class="phrase-vi">Cảm ơn</div>
+        <div class="phrase-tip">諧音：感 恩（感謝對方）</div>
+      </button>
 
-            // 3. 互動式越南語會話卡片 (含已練習標記與計數)
-            const phraseCards = document.querySelectorAll('.phrase-card');
-            const displayVn = document.getElementById('phrase-display-vn');
-            const displayZh = document.getElementById('phrase-display-zh');
-            const displayPron = document.getElementById('phrase-display-pron');
-            const displayNote = document.getElementById('phrase-display-note');
-            const practiceCounter = document.getElementById('practice-counter');
-            const speakBtn = document.getElementById('speak-phrase-btn');
+      <button type="button" class="phrase-card" data-vi="Chào thầy">
+        <div class="phrase-top">
+          <span class="phrase-zh">老師好（男師）</span>
+          <span class="speak-badge">🔊 點擊發音</span>
+        </div>
+        <div class="phrase-vi">Chào thầy</div>
+        <div class="phrase-tip">諧音：照 抬（向男老師問好）</div>
+      </button>
 
-            let currentPhraseSpeak = 'Xin chào';
-            const practicedSet = new Set(['1']);
+      <button type="button" class="phrase-card" data-vi="Chào cô">
+        <div class="phrase-top">
+          <span class="phrase-zh">老師好（女師）</span>
+          <span class="speak-badge">🔊 點擊發音</span>
+        </div>
+        <div class="phrase-vi">Chào cô</div>
+        <div class="phrase-tip">諧音：照 姑（向女老師問好）</div>
+      </button>
 
-            phraseCards.forEach(card => {
-                card.addEventListener('click', () => {
-                    phraseCards.forEach(c => c.classList.remove('active'));
-                    card.classList.add('active');
+      <button type="button" class="phrase-card" data-vi="Cảm ơn thầy">
+        <div class="phrase-top">
+          <span class="phrase-zh">謝謝老師（男師）</span>
+          <span class="speak-badge">🔊 點擊發音</span>
+        </div>
+        <div class="phrase-vi">Cảm ơn thầy</div>
+        <div class="phrase-tip">諧音：感 恩 抬</div>
+      </button>
 
-                    const id = card.getAttribute('data-id');
-                    practicedSet.add(id);
-                    const badge = card.querySelector('.practiced-badge');
-                    if (badge) badge.classList.remove('hidden');
-                    practiceCounter.textContent = `已練習：${practicedSet.size} / ${phraseCards.length}`;
+      <button type="button" class="phrase-card" data-vi="Cảm ơn cô">
+        <div class="phrase-top">
+          <span class="phrase-zh">謝謝老師（女師）</span>
+          <span class="speak-badge">🔊 點擊發音</span>
+        </div>
+        <div class="phrase-vi">Cảm ơn cô</div>
+        <div class="phrase-tip">諧音：感 恩 姑</div>
+      </button>
 
-                    currentPhraseSpeak = card.getAttribute('data-speak') || card.getAttribute('data-vn');
-                    displayVn.textContent = card.getAttribute('data-vn');
-                    displayZh.textContent = card.getAttribute('data-zh');
-                    displayPron.textContent = card.getAttribute('data-pron');
-                    displayNote.textContent = card.getAttribute('data-note');
-                });
-            });
+      <button type="button" class="phrase-card" data-vi="Rất vui">
+        <div class="phrase-top">
+          <span class="phrase-zh">高興／很高興</span>
+          <span class="speak-badge">🔊 點擊發音</span>
+        </div>
+        <div class="phrase-vi">Rất vui</div>
+        <div class="phrase-tip">諧音：日 威（表達開心）</div>
+      </button>
 
-            // 使用瀏覽器內建語音合成朗讀越南語 (Web Speech API)
-            speakBtn.addEventListener('click', () => {
-                if ('speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                    const utterance = new SpeechSynthesisUtterance(currentPhraseSpeak);
-                    utterance.lang = 'vi-VN';
-                    utterance.rate = 0.85;
-                    window.speechSynthesis.speak(utterance);
-                }
-            });
+      <button type="button" class="phrase-card" data-vi="Vui quá">
+        <div class="phrase-top">
+          <span class="phrase-zh">好開心！</span>
+          <span class="speak-badge">🔊 點擊發音</span>
+        </div>
+        <div class="phrase-vi">Vui quá</div>
+        <div class="phrase-tip">諧音：威 瓜（超開心的口語說法）</div>
+      </button>
+    </div>
 
-            // 4. 一鍵複製 FB 打卡標籤 (相容 iframe 環境使用 execCommand)
-            const copyTagBtns = document.querySelectorAll('.copy-tag-btn');
-            const copyAllBtn = document.getElementById('copy-all-tags-btn');
-            const copyToast = document.getElementById('copy-toast');
-            let toastTimer;
+    <p class="speech-note">※ 若使用 LINE / FB 內建瀏覽器無法發聲，請改用手機的 Safari 或 Chrome 瀏覽器開啟本頁。</p>
+  </section>
 
-            function copyTextToClipboard(text) {
-                const tempInput = document.createElement('textarea');
-                tempInput.value = text;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                try {
-                    document.execCommand('copy');
-                    showToast(`✓ 已複製「${text}」！快去 Facebook 打卡貼上吧。`);
-                } catch (err) {
-                    showToast('請長按標籤文字手動複製。');
-                }
-                document.body.removeChild(tempInput);
-            }
+  <!-- FB 打卡任務 -->
+  <section id="checkin">
+    <div class="checkin-box">
+      <h3>📸 通關必做：Facebook 打卡任務</h3>
+      <p>完成「戴斗笠＋奧黛合影＋越南會話」後，將相片上傳至個人 FB 公開打卡，並標記下列任一標籤：</p>
+      <div class="hashtag-group">
+        <button type="button" class="btn-tag" data-copy="#萬能工商資訊科">複製 #萬能工商資訊科</button>
+        <button type="button" class="btn-tag" data-copy="#萬能工商餐飲科">複製 #萬能工商餐飲科</button>
+        <button type="button" class="btn-tag" data-copy="#萬能工商57週年校慶">複製 #萬能工商57週年校慶</button>
+      </div>
+      <div id="copy-toast">已複製標籤，可直接貼到 FB 貼文！</div>
+    </div>
+  </section>
 
-            function showToast(message) {
-                copyToast.textContent = message;
-                copyToast.classList.remove('hidden');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    copyToast.classList.add('hidden');
-                }, 3000);
-            }
+  <!-- 活動流程 -->
+  <section id="schedule">
+    <div class="section-title">
+      <span class="tag">SCHEDULE</span>
+      <h2>115/12/24 當日活動流程</h2>
+    </div>
 
-            copyTagBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const tag = btn.getAttribute('data-tag');
-                    copyTextToClipboard(tag);
-                });
-            });
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">09:30 - 10:00</div>
+        <div class="tl-title">開館迎賓與報到領取闖關卡</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">10:00 - 10:30</div>
+        <div class="tl-title">萬能工商 57 週年校慶｜體驗館開幕</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">10:30 - 12:00</div>
+        <div class="tl-title">第一梯次體驗（斗笠 / 奧黛合影 / 越南會話）</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">13:30 - 16:00</div>
+        <div class="tl-title">第二梯次體驗與 FB 打卡兌換紀念品</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">16:00 - 16:30</div>
+        <div class="tl-title">閉幕大合照</div>
+      </div>
+    </div>
+  </section>
 
-            copyAllBtn.addEventListener('click', () => {
-                const allTags = '#萬能工商資訊科 #萬能工商餐飲科 #萬能工商57週年校慶 #越南文化體驗館';
-                copyTextToClipboard(allTags);
-            });
+  <!-- 線上預約表單 -->
+  <section id="register">
+    <div class="section-title">
+      <span class="tag">REGISTRATION</span>
+      <h2>線上預約體驗</h2>
+    </div>
 
-            // 5. 活動流程時間軸篩選互動
-            const scheduleTabs = document.querySelectorAll('.schedule-tab');
-            const timelineItems = document.querySelectorAll('.timeline-item');
+    <form class="form-card" id="regForm">
+      <div class="form-group">
+        <label for="name">姓名 / 班級</label>
+        <input type="text" id="name" required placeholder="例：王小明（資訊一甲）" />
+      </div>
+      <div class="form-group">
+        <label for="phone">聯絡電話</label>
+        <input type="tel" id="phone" required placeholder="09XX-XXX-XXX" />
+      </div>
+      <div class="form-group">
+        <label for="session">預約梯次</label>
+        <select id="session" required>
+          <option value="上午場 10:30 - 12:00">上午場（10:30 - 12:00）</option>
+          <option value="下午場 13:30 - 16:00">下午場（13:30 - 16:00）</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="dept">標記科別偏好</label>
+        <select id="dept">
+          <option value="萬能工商資訊科">#萬能工商資訊科</option>
+          <option value="萬能工商餐飲科">#萬能工商餐飲科</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-submit">送出預約</button>
+    </form>
+  </section>
 
-            scheduleTabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    const filter = tab.getAttribute('data-filter');
+  <footer>
+    <p><strong>萬能工商 57 週年校慶｜越南文化體驗館</strong></p>
+    <p>活動日期：115 年 12 月 24 日（星期四）｜主辦：資訊科 × 餐飲科</p>
+  </footer>
 
-                    scheduleTabs.forEach(t => {
-                        t.classList.remove('bg-vn-red', 'text-white', 'shadow');
-                        t.classList.add('bg-white', 'text-vn-ink/80', 'border', 'border-vn-gold/40');
-                    });
-                    tab.classList.remove('bg-white', 'text-vn-ink/80', 'border', 'border-vn-gold/40');
-                    tab.classList.add('bg-vn-red', 'text-white', 'shadow');
+  <!-- 手機版底部固定快捷列 -->
+  <div class="mobile-bar">
+    <button type="button" class="m-audio" id="mobileAudioBtn">🔇 開啟背景音</button>
+    <a href="#register" class="m-book">立即預約</a>
+  </div>
 
-                    timelineItems.forEach(item => {
-                        const session = item.getAttribute('data-session');
-                        if (filter === 'all' || session === filter) {
-                            item.classList.remove('hidden');
-                        } else {
-                            item.classList.add('hidden');
-                        }
-                    });
-                });
-            });
+  <!-- 預約成功彈窗 -->
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal-box">
+      <h3>預約成功！</h3>
+      <p id="modalText">期待您於 115/12/24 蒞臨體驗館！</p>
+      <br />
+      <button type="button" class="btn-submit" id="closeModalBtn">完成</button>
+    </div>
+  </div>
 
-            // 6. 線上預約表單驗證與確認彈窗
-            const bookingForm = document.getElementById('booking-form');
-            const formError = document.getElementById('form-error');
-            const successModal = document.getElementById('success-modal');
-            const closeModalBtn = document.getElementById('close-modal-btn');
+  <script>
+    (function () {
+      // 1. 手機右上角三條線選單
+      var menuBtn = document.getElementById("menuBtn");
+      var mobileMenu = document.getElementById("mobileMenu");
 
-            bookingForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                formError.classList.add('hidden');
-
-                const name = document.getElementById('user-name').value.trim();
-                const phone = document.getElementById('user-phone').value.trim();
-                const email = document.getElementById('user-email').value.trim();
-                const session = document.getElementById('user-session').value;
-                const guests = document.getElementById('user-guests').value;
-                const checkedExperiences = Array.from(document.querySelectorAll('input[name="experience"]:checked'))
-                    .map(cb => cb.value);
-
-                if (!name) {
-                    showError('請填寫您的姓名。');
-                    return;
-                }
-                if (!phone) {
-                    showError('請填寫您的班級或聯絡電話。');
-                    return;
-                }
-                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!email || !emailPattern.test(email)) {
-                    showError('請填寫正確的 Email 格式。');
-                    return;
-                }
-                if (checkedExperiences.length === 0) {
-                    showError('請至少勾選一項想參與的體驗項目。');
-                    return;
-                }
-
-                const randomCode = 'VN-' + Math.floor(100000 + Math.random() * 900000);
-
-                document.getElementById('modal-code').textContent = randomCode;
-                document.getElementById('modal-name').textContent = name;
-                document.getElementById('modal-phone').textContent = phone;
-                document.getElementById('modal-session').textContent = session;
-                document.getElementById('modal-guests').textContent = guests + ' 人';
-                document.getElementById('modal-experiences').textContent = checkedExperiences.join('、');
-
-                successModal.classList.remove('hidden');
-            });
-
-            function showError(msg) {
-                formError.textContent = msg;
-                formError.classList.remove('hidden');
-            }
-
-            closeModalBtn.addEventListener('click', () => {
-                successModal.classList.add('hidden');
-                bookingForm.reset();
-            });
-
-            successModal.addEventListener('click', (e) => {
-                if (e.target === successModal) {
-                    successModal.classList.add('hidden');
-                    bookingForm.reset();
-                }
-            });
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener("click", function () {
+          var isOpen = mobileMenu.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
         });
-    </script>
+
+        var menuLinks = mobileMenu.querySelectorAll("a");
+        for (var i = 0; i < menuLinks.length; i++) {
+          menuLinks[i].addEventListener("click", function () {
+            mobileMenu.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        }
+      }
+
+      // 2. 倒數計時（目標：民國115年 = 西元2026年12月24日 09:30）
+      var targetTime = new Date("2026-12-24T09:30:00+08:00").getTime();
+      function updateCountdown() {
+        var now = Date.now();
+        var diff = Math.max(0, targetTime - now);
+        var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        var mins = Math.floor((diff / (1000 * 60)) % 60);
+        var secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+        document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 3. 背景五聲音階音樂（Web Audio API，支援手機解鎖）
+      var audioCtx = null;
+      var musicTimer = null;
+      var isPlaying = false;
+      var noteIndex = 0;
+      // 柔和越南五聲音階頻率
+      var melody = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66];
+
+      var audioToggleBtn = document.getElementById("audioToggleBtn");
+      var audioIcon = document.getElementById("audioIcon");
+      var audioText = document.getElementById("audioText");
+      var mobileAudioBtn = document.getElementById("mobileAudioBtn");
+
+      function playNextNote() {
+        if (!isPlaying || !audioCtx) return;
+        try {
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(melody[noteIndex % melody.length], now);
+          noteIndex++;
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.8);
+        } catch (e) {
+          // 忽略單次播放錯誤
+        }
+      }
+
+      function updateAudioUI() {
+        if (isPlaying) {
+          audioToggleBtn.classList.add("playing");
+          audioIcon.textContent = "🔊";
+          audioText.textContent = "播放中";
+          mobileAudioBtn.classList.add("playing");
+          mobileAudioBtn.textContent = "🔊 關閉背景音";
+        } else {
+          audioToggleBtn.classList.remove("playing");
+          audioIcon.textContent = "🔇";
+          audioText.textContent = "背景音";
+          mobileAudioBtn.classList.remove("playing");
+          mobileAudioBtn.textContent = "🔇 開啟背景音";
+        }
+      }
+
+      function toggleAudio() {
+        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          alert("您的瀏覽器不支援背景音樂合成。");
+          return;
+        }
+
+        if (!isPlaying) {
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          isPlaying = true;
+          playNextNote();
+          musicTimer = setInterval(playNextNote, 850);
+        } else {
+          isPlaying = false;
+          if (musicTimer) {
+            clearInterval(musicTimer);
+            musicTimer = null;
+          }
+        }
+        updateAudioUI();
+      }
+
+      if (audioToggleBtn) audioToggleBtn.addEventListener("click", toggleAudio);
+      if (mobileAudioBtn) mobileAudioBtn.addEventListener("click", toggleAudio);
+
+      // 4. 越南會話點擊發音 + 已練習標記
+      var phraseCards = document.querySelectorAll(".phrase-card");
+      for (var p = 0; p < phraseCards.length; p++) {
+        phraseCards[p].addEventListener("click", function () {
+          var card = this;
+          var text = card.getAttribute("data-vi");
+          card.classList.add("done");
+          var badge = card.querySelector(".speak-badge");
+          if (badge) badge.textContent = "已練習 ✓";
+
+          if ("speechSynthesis" in window && text) {
+            try {
+              window.speechSynthesis.cancel();
+              var utter = new SpeechSynthesisUtterance(text);
+              utter.lang = "vi-VN";
+              utter.rate = 0.9;
+              window.speechSynthesis.speak(utter);
+            } catch (e) {
+              // 若瀏覽器不支援語音包，仍保留視覺完成狀態
+            }
+          }
+        });
+      }
+
+      // 5. 一鍵複製打卡標籤
+      var tagBtns = document.querySelectorAll(".btn-tag");
+      var toast = document.getElementById("copy-toast");
+      for (var t = 0; t < tagBtns.length; t++) {
+        tagBtns[t].addEventListener("click", function () {
+          var val = this.getAttribute("data-copy");
+          function showToast() {
+            if (!toast) return;
+            toast.textContent = "已複製 " + val + "，快去 FB 打卡貼上！";
+            toast.style.display = "block";
+            setTimeout(function () {
+              toast.style.display = "none";
+            }, 2500);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(showToast).catch(function () {
+              fallbackCopy(val);
+              showToast();
+            });
+          } else {
+            fallbackCopy(val);
+            showToast();
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // 6. 預約表單送出與彈窗
+      var regForm = document.getElementById("regForm");
+      var modal = document.getElementById("successModal");
+      var modalText = document.getElementById("modalText");
+      var closeModalBtn = document.getElementById("closeModalBtn");
+
+      if (regForm) {
+        regForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = document.getElementById("name").value.trim();
+          var session = document.getElementById("session").value;
+          var dept = document.getElementById("dept").value;
+          modalText.textContent = name + " 您好！已收到您「" + session + "」的預約。完成關卡後別忘了上傳合照到 FB 並標記 #" + dept + "！";
+          modal.classList.add("open");
+          regForm.reset();
+        });
+      }
+
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener("click", function () {
+          modal.classList.remove("open");
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
-```
