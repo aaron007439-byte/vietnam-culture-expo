@@ -1098,44 +1098,8 @@
       if (audioToggleBtn) audioToggleBtn.addEventListener("click", toggleAudio);
       if (mobileAudioBtn) mobileAudioBtn.addEventListener("click", toggleAudio);
 
-      // 4. 越南會話點擊發音（直接同步呼叫手機內建 Google 越文語音，適用 POCO X7 Pro / Android Chrome）
+           // 4. 越南會話點擊發音（極簡版，專治 Android Chrome 靜音）
       var phraseCards = document.querySelectorAll(".phrase-card");
-
-      function speakVietnamese(text) {
-        if (!("speechSynthesis" in window)) return;
-        try {
-          window.speechSynthesis.cancel();
-          window.speechSynthesis.resume(); // 解決 Android Chrome 語音偶爾卡住的問題
-
-          var utter = new SpeechSynthesisUtterance(text);
-          utter.lang = "vi-VN";
-          utter.rate = 0.9;
-          utter.pitch = 1;
-          utter.volume = 1;
-
-          // 如果瀏覽器已經載入語音清單，優先指定越南語語音包
-          var voices = window.speechSynthesis.getVoices();
-          if (voices && voices.length > 0) {
-            var viVoice = voices.find(function (v) {
-              return v.lang && v.lang.toLowerCase().indexOf("vi") === 0;
-            });
-            if (viVoice) {
-              utter.voice = viVoice;
-            }
-          }
-
-          window.speechSynthesis.speak(utter);
-        } catch (e) {
-          // 忽略錯誤，確保卡片標記仍會完成
-        }
-      }
-
-      // 預先喚醒語音清單
-      if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
-        window.speechSynthesis.onvoiceschanged = function () {
-          window.speechSynthesis.getVoices();
-        };
-      }
 
       for (var p = 0; p < phraseCards.length; p++) {
         phraseCards[p].addEventListener("click", function () {
@@ -1145,11 +1109,14 @@
           var badge = card.querySelector(".speak-badge");
           if (badge) badge.textContent = "已練習 ✓";
 
-          if (text) {
-            speakVietnamese(text);
+          if ("speechSynthesis" in window && text) {
+            var utter = new SpeechSynthesisUtterance(text);
+            utter.lang = "vi-VN";
+            window.speechSynthesis.speak(utter);
           }
         });
       }
+a
 
 
       // 5. 一鍵複製打卡標籤
